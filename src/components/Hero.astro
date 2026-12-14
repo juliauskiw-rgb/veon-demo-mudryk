@@ -1,0 +1,49 @@
+---
+import { Image } from "astro:assets";
+import Icon from "./Icon.astro";
+import CallButton from "./CallButton.astro";
+import { formats, phones } from "../data/site";
+import doorTsentr from "../assets/photos/door-tsentr.jpg";
+import doorSmart from "../assets/photos/door-smart.jpg";
+import doorSadochok from "../assets/photos/door-sadochok.jpg";
+import doorShkola from "../assets/photos/door-shkola.jpg";
+const photos = { tsentr: doorTsentr, smart: doorSmart, sadochok: doorSadochok, shkola: doorShkola };
+const alts = {
+  tsentr: "Діти з мамами і педагогинею на занятті в центрі розвитку «Мудрик»",
+  smart: "Діти сидять рядком на лаві в центрі I’m Smart",
+  sadochok: "Малюки малюють за столиком із вихователькою в садочку «Мудрик»",
+  shkola: "Учні за партами з учителькою в початковій школі «Мудрик»",
+};
+---
+<section id="top" class="hero" data-rec="R-101,R-111,R-203">
+  <div class="container hero__inner">
+    <h1 class="hero__title">Центри розвитку, садочки й початкові школи для дітей від 1 року</h1>
+    <p class="hero__lead">Мережа «Мудрик» в Україні, Польщі та Болгарії. У центрах розвитку перше пробне заняття безкоштовне.</p>
+    <div class="hero__actions">
+      <CallButton phone={phones.zapys} label="Записатися на безкоштовне пробне заняття" rec="R-101" class="hero__primary" />
+      <a class="btn btn--outline btn--lg hero__secondary" href="#de-my">Знайти заклад поруч</a>
+      <a class="text-link hero__franchise" href="#franshyza" data-rec="R-103">
+        <span>Відкрити свій заклад за франшизою</span>
+        <Icon name="arrow" size={20} />
+      </a>
+    </div>
+  </div>
+  <nav class="doors" aria-label="Чотири формати мережі" data-rec="R-301,R-302">
+    <ul class="doors__list">
+      {formats.map((f, i) => (
+        <li class={`door door--${f.key}`} style={`--i:${i}`}>
+          <a class="door__link" href={`#${f.id}`}>
+            <span class="door__photo frame">
+              <Image src={photos[f.key]} alt={alts[f.key]} widths={[240, 360, 480]} sizes="(min-width: 1024px) 160px, (min-width: 768px) 300px, 1px" format="webp" quality={72} loading="lazy" />
+            </span>
+            <span class="door__name">{f.door}</span>
+            <span class="door__meta">{f.age}</span>
+            <span class="door__trial">{f.trial}</span>
+            <span class="door__tile">{f.tile}</span>
+            <Icon name="arrow" size={24} class="door__arrow" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</section>

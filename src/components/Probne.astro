@@ -1,0 +1,20 @@
+---
+import Section from "./Section.astro";
+import CallButton from "./CallButton.astro";
+import { phones } from "../data/site";
+---
+<Section id="probne" rec="R-101" class="section probne on-purple">
+  <div class="container probne__inner">
+    <h2>Як потрапити на пробне заняття</h2>
+    <ol class="probne__steps plain-list">
+      <li><span class="probne__num" aria-hidden="true">1</span> Зателефонуйте,</li>
+      <li><span class="probne__num" aria-hidden="true">2</span> підберемо заклад і час,</li>
+      <li><span class="probne__num" aria-hidden="true">3</span> приходьте на <span class="probne__free">безкоштовне</span> пробне заняття.</li>
+    </ol>
+    <div class="probne__call">
+      <a class="probne__phone tnum" href={`tel:${phones.zapys.tel}`}>{phones.zapys.display}</a>
+      <CallButton phone={phones.zapys} label="Записати дитину" />
+    </div>
+    <p class="probne__note">У садочку і школі замість заняття буде пробний день. Вартість абонемента залежить від міста, її назвуть під час дзвінка.</p>
+  </div>
+</Section>

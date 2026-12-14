@@ -1,0 +1,51 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/brand/logo.png";
+import FutureLink from "./FutureLink.astro";
+import { nav, phones, socials, SOON } from "../data/site";
+const year = 2026;
+---
+<footer class="site-footer" data-rec="R-107">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <a href="#top" class="footer__logo" aria-label="Мудрик, на початок сторінки">
+        <Image src={logo} alt="" width={120} height={115} widths={[120, 240]} sizes="120px" format="webp" loading="lazy" />
+      </a>
+      <p>Мережа центрів розвитку, садочків і початкових шкіл для дітей від 1 року.</p>
+    </div>
+    <nav class="footer__col" aria-label="На цій сторінці">
+      <h2 class="footer__title">Батькам</h2>
+      <ul class="plain-list">
+        {nav.slice(0, 3).map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+        <li><FutureLink note={SOON}>Гайди для батьків</FutureLink></li>
+      </ul>
+    </nav>
+    <nav class="footer__col" aria-label="Мережа">
+      <h2 class="footer__title">Мережа</h2>
+      <ul class="plain-list">
+        <li><a href="#franshyza">Франшиза</a></li>
+        <li><FutureLink note={SOON}>Про мережу</FutureLink></li>
+        <li><FutureLink note={SOON}>Новини</FutureLink></li>
+        <li><FutureLink note={SOON}>Вакансії</FutureLink></li>
+      </ul>
+    </nav>
+    <div class="footer__col">
+      <h2 class="footer__title">Телефони</h2>
+      <ul class="plain-list footer__phones">
+        {[phones.zapys, phones.merezha, phones.franshyza, phones.vynnyky].map((p) => (
+          <li><span>{p.purpose}</span><a class="tnum" href={`tel:${p.tel}`}>{p.display}</a></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  <div class="container footer__bottom">
+    <p>© {year} Мережа «Мудрик»</p>
+    <ul class="plain-list footer__legal">
+      <li><FutureLink note={SOON}>Політика конфіденційності</FutureLink></li>
+      <li><FutureLink note={SOON}>Публічна оферта</FutureLink></li>
+    </ul>
+    <ul class="plain-list footer__socials">
+      {socials.map((s) => <li><a href={s.href} rel="noopener" target="_blank">{s.name}<span class="visually-hidden"> (відкриється в новій вкладці)</span></a></li>)}
+    </ul>
+  </div>
+</footer>

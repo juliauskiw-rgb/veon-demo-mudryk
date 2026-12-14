@@ -1,0 +1,115 @@
+---
+import { Image } from "astro:assets";
+import Section from "./Section.astro";
+import CallButton from "./CallButton.astro";
+import FutureLink from "./FutureLink.astro";
+import { formats, phones, napriamy, sadochokProgram, address, SOON } from "../data/site";
+import tsentr from "../assets/photos/tsentr.jpg";
+import smart from "../assets/photos/door-smart.jpg";
+import sadochok from "../assets/photos/sadochok.jpg";
+import shkola from "../assets/photos/door-shkola.jpg";
+const f = Object.fromEntries(formats.map((x) => [x.key, x]));
+const sizes = "(min-width: 1200px) 680px, (min-width: 768px) 55vw, calc(100vw - 40px)";
+const widths = [480, 720, 960, 1360];
+---
+<Section id="marshrut" rec="R-110,R-204" class="marshrut">
+  <div class="container marshrut__head">
+    <h2>Маршрут дитини за віком</h2>
+    <p class="marshrut__intro">Від першого заняття з мамою до шкільної парти. Оберіть формат, і ми підберемо заклад поруч.</p>
+    <nav class="marshrut__tabs" aria-label="Формати закладів">
+      <ul class="plain-list">
+        {formats.map((x) => <li><a class={`mtab mtab--${x.key}`} href={`#${x.id}`}>{x.short}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+
+  <article id={f.tsentr.id} class="chapter chapter--tsentr on-purple" data-chapter="tsentr" aria-labelledby="h-tsentr">
+    <div class="container chapter__grid">
+      <div class="chapter__text">
+        <h3 id="h-tsentr">{f.tsentr.name}</h3>
+        <p class="chapter__age">1–6 років</p>
+        <p class="chapter__desc">Заняття для малюків від року до школи: разом із мамою, з англійською, творчістю й підготовкою до першого класу.</p>
+        <details class="chapter__more">
+          <summary>Напрями занять <span class="chapter__count">9</span></summary>
+          <ul class="chips plain-list">{napriamy.map((n) => <li class="chip chip--static">{n}</li>)}</ul>
+        </details>
+        <p class="chapter__trial"><strong>Перше пробне заняття безкоштовне.</strong></p>
+        <div class="chapter__actions">
+          <CallButton phone={phones.zapys} label="Записатися на безкоштовне пробне заняття" />
+          <FutureLink note={SOON}>Детальніше про центри</FutureLink>
+        </div>
+      </div>
+      <div class="chapter__media" data-reveal="clip">
+        <span class="frame chapter__photo chapter__photo--tall">
+          <Image src={tsentr} alt="Хлопчик і дівчинка граються з фігурками тварин на килимку в центрі розвитку" widths={widths} sizes={sizes} format="webp" quality={74} loading="lazy" />
+        </span>
+      </div>
+    </div>
+  </article>
+
+  <article id={f.smart.id} class="chapter chapter--smart" data-chapter="smart" aria-labelledby="h-smart">
+    <div class="container chapter__grid">
+      <div class="chapter__text">
+        <h3 id="h-smart">I’m Smart, центри розвитку за кордоном</h3>
+        <p class="chapter__age">1–6 років</p>
+        <p class="chapter__where">Польща і Болгарія</p>
+        <p class="chapter__desc">Центри розвитку мережі за кордоном. Ті самі напрями, що й у «Мудрику», а замість курсу «Мудрики» тут курс «Smart».</p>
+        <p class="chapter__trial"><strong>Перше пробне заняття безкоштовне.</strong></p>
+        <div class="chapter__actions">
+          <CallButton phone={phones.zapys} label="Записатися на безкоштовне пробне заняття" />
+          <FutureLink note={SOON}>Детальніше про I’m Smart</FutureLink>
+        </div>
+      </div>
+      <div class="chapter__media" data-reveal="clip">
+        <span class="frame chapter__photo">
+          <Image src={smart} alt="Семеро дітей сидять рядком на лаві з кольоровими ящиками в центрі I’m Smart" widths={[480, 720, 1000]} sizes={sizes} format="webp" quality={74} loading="lazy" />
+        </span>
+      </div>
+    </div>
+  </article>
+
+  <article id={f.sadochok.id} class="chapter chapter--sadochok" data-chapter="sadochok" aria-labelledby="h-sadochok">
+    <div class="container chapter__grid">
+      <div class="chapter__text">
+        <h3 id="h-sadochok">{f.sadochok.name}</h3>
+        <p class="chapter__desc">Навчання на основі нейропедагогіки. Педагоги регулярно проходять атестацію.</p>
+        <ul class="chapter__program plain-list" aria-label="Що в програмі садочка">
+          {sadochokProgram.map((p) => <li>{p}</li>)}
+        </ul>
+        <p class="chapter__trial"><strong>Спробуйте пробний день.</strong></p>
+        <div class="chapter__actions">
+          <CallButton phone={phones.zapys} label="Записати дитину" withNumber />
+          <FutureLink note={SOON}>Детальніше про садочки</FutureLink>
+        </div>
+        <p class="chapter__address">
+          {address.name} у Винниках: {address.street}.
+          <a class="text-link" href={`tel:${phones.vynnyky.tel}`}>{phones.vynnyky.display}</a>
+        </p>
+      </div>
+      <div class="chapter__media" data-reveal="clip">
+        <span class="frame chapter__photo chapter__photo--tall">
+          <Image src={sadochok} alt="Вихователька малює з малюками за столиком у світлій групі садочка" widths={widths} sizes={sizes} format="webp" quality={74} loading="lazy" />
+        </span>
+      </div>
+    </div>
+  </article>
+
+  <article id={f.shkola.id} class="chapter chapter--shkola" data-chapter="shkola" aria-labelledby="h-shkola">
+    <div class="container chapter__grid">
+      <div class="chapter__text">
+        <h3 id="h-shkola">{f.shkola.name}</h3>
+        <p class="chapter__desc">Початкові школи «Мудрик» продовжують маршрут дитини після центру розвитку й садочка.</p>
+        <p class="chapter__trial"><strong>Перш ніж обрати, прийдіть на пробний день.</strong></p>
+        <div class="chapter__actions">
+          <CallButton phone={phones.zapys} label="Записати дитину" withNumber />
+          <FutureLink note={SOON}>Детальніше про школи</FutureLink>
+        </div>
+      </div>
+      <div class="chapter__media" data-reveal="clip">
+        <span class="frame chapter__photo">
+          <Image src={shkola} alt="Учні за партами, учителька пояснює завдання в класі початкової школи" widths={[480, 720, 1040]} sizes={sizes} format="webp" quality={74} loading="lazy" />
+        </span>
+      </div>
+    </div>
+  </article>
+</Section>

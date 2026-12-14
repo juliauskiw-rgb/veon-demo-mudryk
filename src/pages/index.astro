@@ -1,0 +1,55 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Marshrut from "../components/Marshrut.astro";
+import DeMy from "../components/DeMy.astro";
+import Probne from "../components/Probne.astro";
+import Dovira from "../components/Dovira.astro";
+import Franshyza from "../components/Franshyza.astro";
+import Kontakty from "../components/Kontakty.astro";
+import Footer from "../components/Footer.astro";
+import { phones, address, socials, youtubeFranchise } from "../data/site";
+
+const title = "Мудрик — центри розвитку, садочки й школи для дітей від 1 року";
+const description = "Мережа «Мудрик»: центри розвитку для дітей 1–6 років, садочки повного дня і початкові школи в Україні, центри I`m Smart у Польщі та Болгарії. Безкоштовне пробне заняття.";
+
+const jsonld = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["Organization", "EducationalOrganization"],
+      "@id": "#org",
+      name: "Мудрик",
+      alternateName: "Мережа «Мудрик»",
+      description,
+      founder: { "@type": "Person", name: "Оксана Тимків" },
+      telephone: phones.merezha.tel,
+      contactPoint: [phones.zapys, phones.merezha, phones.franshyza].map((p) => ({ "@type": "ContactPoint", telephone: p.tel, contactType: p.purpose, availableLanguage: "uk" })),
+      areaServed: ["UA", "PL", "BG"],
+      sameAs: [...socials.map((s) => s.href), youtubeFranchise.href],
+    },
+    {
+      "@type": "Preschool",
+      name: "Садочок «Мудрик» у Винниках",
+      parentOrganization: { "@id": "#org" },
+      telephone: phones.vynnyky.tel,
+      address: { "@type": "PostalAddress", streetAddress: address.street, addressLocality: address.city, addressRegion: "Львівська область", addressCountry: "UA" },
+    },
+    { "@type": "WebSite", name: "Мудрик", inLanguage: "uk", publisher: { "@id": "#org" } },
+  ],
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <script slot="head" type="application/ld+json" data-rec="R-206" set:html={JSON.stringify(jsonld)} />
+  <Header slot="header" />
+  <Hero />
+  <Marshrut />
+  <DeMy />
+  <Probne />
+  <Dovira />
+  <Franshyza />
+  <Kontakty />
+  <Footer slot="footer" />
+</Base>
+<script>import "../scripts/site.ts";</script>

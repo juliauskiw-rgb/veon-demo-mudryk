@@ -1,0 +1,88 @@
+/* Hallmark · shape: chapters · genre: playful · theme: custom · job: book · idea: "Чотири кольори літер МудриК, чотири двері в мережу: колір букви логотипа веде свій формат через усю сторінку, для батьків і для франчайзі" · vibe: "теплий, рукописний, чесний, кольоровий, конкретний" · surface: absolute
+ * paper: #FFFFFF · accent: #F39C12 · display: Playpen Sans · body: Libre Franklin · hero: типографський H1 на білому, три рівні дії, внизу стрічка з чотирьох кольорових дверей-форматів на всю ширину · nav: fixed white bar, 5 anchors, phone as text, call pill · footer: lavender, logo, anchors, future pages, 4 signed phones, socials · imagery: client photos · signature: заливка поза контуром, кольорова заливка зсунута 6/6 від темного контуру, як у буквах МудриК
+ * axes: light/handwritten/chromatic-purple · posture: full-palette · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V5 · weakest: E, багато кольорових полів поруч; кожне поле має назву формату, помаранчевий лишився тільки на кнопках дзвінка */
+/* Hallmark · waive 7b · surface: absolute in the stamp, contrast pairs pass · the four letter colours of the logo (Mudryk, Smart, kindergarten, school) are read as doors only on the clean white field of the network signage */
+/* Hallmark · answered F20 · the third hero action is a text link for future franchisees, a deliberate third level beside the two call buttons */
+/* Hallmark · answered F7 · the round badge counting nine lesson directions and the skip link keep the pill; static tags use the 8px radius */
+/* Hallmark · dismissed 25 · the 34ch lines are short captions in a four column chronicle of the network, not running prose */
+/* Hallmark · dismissed 42 · the footer is the lavender shape named in the stamp: logo, two anchor columns and the signed phone list for parents and franchisees */
+/* Hallmark · dismissed 49 · the location chip label is two words plus a hidden phrase for screen readers, and every chip carries white-space nowrap */
+/* Client design tokens from design/concept.md (veon-concept: colors, fonts). */
+:root {
+  /* paper and ink */
+  --color-bg: #FFFFFF;
+  --color-surface: #F5F0F7;
+  --color-text: #2A1633;
+  --color-text-muted: #5E4E66;
+  --color-link: #7E4A8F;
+  --color-dark: #2A1633;
+  --color-on-dark: #FFFFFF;
+  /* the one action colour: call buttons only */
+  --color-accent: #F39C12;
+  --color-accent-hover: #D9850A;
+  --color-accent-ink: #2A1633;
+  /* four formats = four letters of the logo */
+  --color-tsentr: #965FA5;
+  --color-tsentr-ink: #FFFFFF;
+  --color-smart: #7CCBAE;
+  --color-sadochok: #F6CF4E;
+  --color-shkola: #F4BFD3;
+  --color-format-ink: #2A1633;
+  --color-rule: #2A1633;
+  --color-focus: #2A1633;
+  --color-focus-on-dark: #FFFFFF;
+
+  --font-display: "Playpen Sans", system-ui, sans-serif;
+  --font-body: "Libre Franklin", system-ui, sans-serif;
+  --weight-body: 400;
+  --weight-strong: 600;
+  --weight-display: 800;
+
+  /* type scale, desktop / mobile: 84/40, 56/32, 36/26, 24/20, 18/17, 16/15 */
+  --text-display: clamp(2.5rem, 1.38rem + 4.6vw, 5.25rem);
+  --text-h2: clamp(2rem, 1.33rem + 2.75vw, 3.5rem);
+  --text-h3: clamp(1.625rem, 1.32rem + 1.25vw, 2.25rem);
+  --text-lead: clamp(1.25rem, 1.14rem + 0.45vw, 1.5rem);
+  --text-body: clamp(1.0625rem, 1.03rem + 0.12vw, 1.125rem);
+  --text-small: clamp(0.9375rem, 0.92rem + 0.08vw, 1rem);
+
+  /* spacing, multiples of 8 */
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: 32px;
+  --space-xl: 48px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 128px;
+  --section-y: clamp(72px, 40px + 6vw, 128px);
+  --space: clamp(20px, 2px + 4.9vw, 80px);
+  --container: 1280px;
+  --gutter: clamp(16px, 12px + 0.6vw, 24px);
+
+  --line: 2px;
+  --offset: 4px;
+  --radius: 16px;
+  --radius-pill: 999px;
+  --header-h: 64px;
+  --tap: 48px;
+
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --ease-in-out: cubic-bezier(.6, 0, .3, 1);
+  --dur-micro: 120ms;
+  --dur-short: 200ms;
+  --dur-reveal: 600ms;
+  --dur-long: 700ms;
+  --dur: 600ms;
+
+  --z-raised: 10;
+  --z-sticky-nav: 300;
+  --z-modal: 400;
+  --z-tooltip: 600;
+}
+
+@media (min-width: 768px) {
+  :root { --offset: 6px; --header-h: 80px; }
+}

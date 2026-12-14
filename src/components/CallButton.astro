@@ -1,0 +1,12 @@
+---
+// The one action of the page: a call. Orange is reserved for this button only.
+import Icon from "./Icon.astro";
+import type { Phone } from "../data/site";
+interface Props { phone: Phone; label: string; withNumber?: boolean; size?: "md" | "lg"; block?: boolean; rec?: string; class?: string; }
+const { phone, label, withNumber = false, size = "lg", block = false, rec, class: cls } = Astro.props;
+---
+<a class:list={["btn btn--call", `btn--${size}`, { "btn--block": block }, cls]} href={`tel:${phone.tel}`} data-rec={rec}>
+  <Icon name="phone" size={20} />
+  <span class="btn__label">{label}</span>
+  {withNumber && <span class="btn__number">{phone.display}</span>}
+</a>

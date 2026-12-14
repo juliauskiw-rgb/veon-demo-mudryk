@@ -1,0 +1,59 @@
+---
+import Section from "./Section.astro";
+import CallButton from "./CallButton.astro";
+import FutureLink from "./FutureLink.astro";
+import { formats, franchiseRows, phones, youtubeFranchise, SOON } from "../data/site";
+const heads = ["Центр «Мудрик»", "Центр I’m Smart", "Садочок повного дня", "Початкова школа"];
+---
+<Section id="franshyza" rec="R-103" class="section franshyza on-dark">
+  <div class="container">
+    <div class="franshyza__head">
+      <h2>Відкрийте свій заклад «Мудрик»</h2>
+      <p class="franshyza__lead">Чотири формати франшизи, ті самі, що бачать батьки. Порівняйте умови й оберіть свій.</p>
+    </div>
+
+    <div class="ftable" role="region" aria-labelledby="ftable-cap" tabindex="-1">
+      <table>
+        <caption id="ftable-cap" class="visually-hidden">Умови франшизи за форматами</caption>
+        <thead>
+          <tr>
+            <td></td>
+            {formats.map((f, i) => <th scope="col" class={`ftable__head ftable__head--${f.key}`}>{heads[i]}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {franchiseRows.map((r) => (
+            <tr>
+              <th scope="row">{r.label}</th>
+              {r.values.map((v) => <td class="tnum">{v}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="fcards">
+      <div class="ftabs" role="tablist" aria-label="Формат франшизи" data-ftabs hidden>
+        {formats.map((f, i) => (
+          <button type="button" role="tab" class={`ftab ftab--${f.key}`} id={`ftab-${f.key}`} aria-controls={`fpanel-${f.key}`} aria-selected={i === 0 ? "true" : "false"} data-ftab>{f.short}</button>
+        ))}
+      </div>
+      {formats.map((f, i) => (
+        <section class={`fpanel fpanel--${f.key}`} id={`fpanel-${f.key}`} role="tabpanel" aria-labelledby={`ftab-${f.key}`} data-fpanel>
+          <h3 class="fpanel__title">{heads[i]}</h3>
+          <dl class="fpanel__list">
+            {franchiseRows.map((r) => <div><dt>{r.label}</dt><dd class="tnum">{r.values[i]}</dd></div>)}
+          </dl>
+        </section>
+      ))}
+    </div>
+
+    <p class="franshyza__note">Умови опубліковані мережею станом на 14.12.2026. Актуальні цифри для вашого міста назвуть на консультації.</p>
+
+    <div class="franshyza__actions">
+      <CallButton phone={phones.franshyza} label="Консультація щодо франшизи" withNumber />
+      <FutureLink note={SOON}>Умови франшизи детально</FutureLink>
+      <a class="text-link" href={youtubeFranchise.href} rel="noopener" target="_blank">Відео про франшизу на YouTube, {youtubeFranchise.handle}<span class="visually-hidden"> (відкриється в новій вкладці)</span></a>
+    </div>
+  </div>
+</Section>
